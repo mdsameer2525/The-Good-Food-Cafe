@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Good Food Cafe | Premium Café on MG Road, Bengaluru</title>
+    <meta name="description" content="Experience minimalistic luxury at The Good Food Cafe, Bengaluru. Enjoy artisanal coffee, English breakfast, avocado toast, and healthy gourmet dishes.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- DESIGN SYSTEM & CSS VARIABLES --- */
+        :root {
+            --cream: #FDFBF7;
+            --soft-beige: #F4EFE6;
+            --coffee-brown: #4A3525;
+            --sage-green: #607264;
+            --matte-black: #1A1A1A;
+            --text-muted: #666666;
+            --glass-bg: rgba(253, 251, 247, 0.75);
+            --glass-border: rgba(74, 53, 37, 0.1);
+            --transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            --font-serif: 'Cormorant Garamond', serif;
+            --font-sans: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* --- DARK THEME VARIABLES --- */
+        [data-theme="dark"] {
+            --cream: #121212;
+            --soft-beige: #1A1A1A;
+            --coffee-brown: #E6D5C3;
+            --sage-green: #8FA895;
+            --matte-black: #FDFBF7;
+            --text-muted: #A0A0A0;
+            --glass-bg: rgba(26, 26, 26, 0.8);
+            --glass-border: rgba(230, 213, 195, 0.15);
+        }
+
+        /* --- BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--cream);
+            color: var(--matte-black);
+            transition: background-color 0.5s ease, color 0.5s ease;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-serif);
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-padding {
+            padding: 8rem 0;
+        }
+
+        .text-center { text-align: center; }
+
+        .section-tag {
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--sage-green);
+            margin-bottom: 1rem;
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            color: var(--coffee-brown);
+            margin-bottom: 3rem;
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2.2rem;
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            border: 1px solid transparent;
+            border-radius: 0px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background-color: var(--coffee-brown);
+            color: var(--cream);
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            border-color: var(--coffee-brown);
+            color: var(--coffee-brown);
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            border-color: var(--coffee-brown);
+            color: var(--coffee-brown);
+            background: transparent;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--coffee-brown);
+            color: var(--cream);
+            transform: translateY(-3px);
+        }
+
+        /* --- NAVIGATION --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: transparent;
+            transition: var(--transition);
+            border-bottom: 1px solid transparent;
+        }
+
+        header.scrolled {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-color: var(--glass-border);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 90px;
+            transition: var(--transition);
+        }
+
+        header.scrolled .nav-container {
+            height: 70px;
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--coffee-brown);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            transition: var(--transition);
+            opacity: 0.85;
+        }
+
+        .nav-link:hover {
+            color: var(--sage-green);
+            opacity: 1;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--coffee-brown);
+            transition: var(--transition);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--coffee-brown);
+        }
+
+        /* --- HERO SECTION --- */
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            color: #FDFBF7;
+            text-align: center;
+        }
+
+        .hero-content {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .hero-tagline {
+            font-family: var(--font-serif);
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 1.2s ease forwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            animation: fadeInUp 1.5s ease forwards;
+        }
+
+        .hero-buttons .btn-secondary {
+            border-color: #FDFBF7;
+            color: #FDFBF7;
+        }
+
+        .hero-buttons .btn-secondary:hover {
+            background-color: #FDFBF7;
+            color: var(--matte-black);
+        }
+
+        /* --- ABOUT SECTION --- */
+        #about .about-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .rating-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--soft-beige);
+            padding: 0.6rem 1.2rem;
+            margin-top: 1rem;
+            font-weight: 600;
+            color: var(--coffee-brown);
+        }
+
+        .rating-badge i { color: #D4AF37; }
+
+        .about-images {
+            display: grid;
+            grid-template-columns: 12fr 10fr;
+            gap: 1.5rem;
+            align-items: flex-end;
+        }
+
+        .about-img-1 {
+            border-radius: 0px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+
+        .about-img-2 {
+            transform: translateY(-2rem);
+        }
+
+        /* --- SIGNATURE MENU --- */
+        #menu {
+            background-color: var(--soft-beige);
+            transition: var(--transition);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .menu-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            overflow: hidden;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+        }
+
+        .menu-img-container {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .menu-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .menu-card:hover .menu-img-container img {
+            transform: scale(1.08);
+        }
+
+        .menu-info {
+            padding: 1.5rem;
+        }
+
+        .menu-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.75rem;
+        }
+
+        .menu-title {
+            font-size: 1.4rem;
+            color: var(--coffee-brown);
+        }
+
+        .menu-price {
+            font-family: var(--font-sans);
+            font-weight: 600;
+            color: var(--sage-green);
+        }
+
+        .menu-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* --- REVIEWS SECTION --- */
+        .reviews-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .reviews-wrapper {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .review-card {
+            min-width: 100%;
+            padding: 3rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            text-align: center;
+        }
+
+        .review-stars {
+            color: #D4AF37;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .review-text {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-style: italic;
+            line-height: 1.4;
+            color: var(--coffee-brown);
+            margin-bottom: 2rem;
+        }
+
+        .review-author {
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+        }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--glass-border);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .dot.active {
+            background: var(--coffee-brown);
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        /* --- GALLERY SECTION --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            height: 300px;
+        }
+
+        .gallery-item.tall { grid-row: span 2; height: 610px; }
+        .gallery-item.wide { grid-column: span 2; }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(74, 53, 37, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+            color: #FDFBF7;
+            font-size: 1.5rem;
+        }
+
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-item:hover img { transform: scale(1.05); }
+
+        /* --- RESERVATION & CONTACT --- */
+        #contact {
+            background-color: var(--soft-beige);
+            transition: var(--transition);
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 4rem;
+        }
+
+        .booking-form-container {
+            background: var(--cream);
+            padding: 3rem;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.02);
+            border: 1px solid var(--glass-border);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group.full-width { grid-column: span 2; }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 1rem;
+            border: 1px solid var(--glass-border);
+            background: var(--cream);
+            color: var(--matte-black);
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--coffee-brown);
+        }
+
+        .contact-info-panel {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .info-details {
+            margin-bottom: 2rem;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-item i {
+            color: var(--sage-green);
+            font-size: 1.2rem;
+            margin-top: 0.25rem;
+        }
+
+        .info-item h4 {
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .info-item p { color: var(--text-muted); font-size: 0.95rem;}
+
+        .map-container {
+            height: 250px;
+            width: 100%;
+            border: 1px solid var(--glass-border);
+        }
+
+        .map-container iframe { width: 100%; height: 100%; border: 0; }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--matte-black);
+            color: #FDFBF7;
+            padding: 5rem 0 2rem 0;
+            font-family: var(--font-sans);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-brand h3 {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            color: #FDFBF7;
+        }
+
+        .footer-brand p {
+            color: #A0A0A0;
+            font-style: italic;
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(253, 251, 247, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: #FDFBF7;
+            color: var(--matte-black);
+        }
+
+        .footer-links h4 {
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links p {
+            color: #A0A0A0;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .newsletter-form {
+            display: flex;
+        }
+
+        .newsletter-form input {
+            padding: 0.8rem;
+            background: rgba(253, 251, 247, 0.1);
+            border: 1px solid rgba(253, 251, 247, 0.2);
+            color: #FDFBF7;
+            outline: none;
+            width: 100%;
+        }
+
+        .newsletter-form btn { padding: 0.8rem 1.5rem; }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(253, 251, 247, 0.1);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: #A0A0A0;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- RESPONSIVE STYLES --- */
+        @media (max-width: 1024px) {
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-item.tall, .gallery-item.wide { grid-row: auto; grid-column: auto; height: 300px; }
+            #about .about-wrapper, .contact-wrapper { grid-template-columns: 1fr; gap: 3rem; }
+            .about-images { order: -1; }
+            .hero-tagline { font-size: 3.2rem; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 0; right: -100%;
+                width: 75%; height: 100vh;
+                background: var(--cream);
+                flex-direction: column;
+                justify-content: center;
+                transition: 0.5s ease;
+                box-shadow: -10px 0 30px rgba(0,0,0,0.05);
+            }
+            .nav-menu.active { right: 0; }
+            .hamburger { display: block; }
+            .form-grid { grid-template-columns: 1fr; }
+            .form-group.full-width { grid-column: auto; }
+            .footer-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+            .section-title { font-size: 2.2rem; }
+            .hero-buttons { flex-direction: column; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- --- HEADER / NAVIGATION --- -->
+    <header id="header">
+        <div class="container nav-container">
+            <a href="#" class="logo">The Good Food Cafe</a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#hero" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">Our Story</a></li>
+                <li><a href="#menu" class="nav-link">Menu</a></li>
+                <li><a href="#reviews" class="nav-link">Reviews</a></li>
+                <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                <li><a href="#contact" class="nav-link">Find Us</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <a href="#contact" class="btn btn-primary" style="padding: 0.6rem 1.2rem; font-size: 0.8rem;">Book Table</a>
+                <button class="hamburger" id="hamburger" aria-label="Menu Open">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- --- HERO SECTION --- -->
+    <section id="hero">
+        <div class="hero-content">
+            <h1 class="hero-tagline">Where Good Food<br>Meets Great Moments.</h1>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary">Reserve a Table</a>
+                <a href="#menu" class="btn btn-secondary">Explore Menu</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- ABOUT SECTION --- -->
+    <section id="about" class="section-padding">
+        <div class="container about-wrapper">
+            <div class="about-text">
+                <span class="section-tag">Premium Café Experience</span>
+                <h2 class="section-title" style="margin-bottom: 1.5rem;">An Urban Oasis in Bengaluru</h2>
+                <p>Nestled inside Nature’s Basket Artisan Pantry on MG Road, The Good Food Cafe blends modern European culinary aesthetics with high-quality, mindful ingredients.</p>
+                <p>Whether you're starting your morning with an artisanal cappuccino, catching up over premium sourdough avocado toast, or unwinding with fresh cold-pressed juices, our space is thoughtfully structured for comfort, warmth, and culinary delight.</p>
+                <div class="rating-badge">
+                    <i class="fa-solid fa-star"></i> <span>4.8★ (175+ Luxury Reviews)</span>
+                </div>
+            </div>
+            <div class="about-images">
+                <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=600&q=80" alt="Cafe Interior" class="about-img-1">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=500&q=80" alt="Artisan Coffee" class="about-img-2">
+            </div>
+        </div>
+    </section>
+
+    <!-- --- SIGNATURE MENU SECTION --- -->
+    <section id="menu" class="section-padding">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-tag">Handcrafted & Gourmet</span>
+                <h2 class="section-title">The Signature Selection</h2>
+            </div>
+            
+            <div class="menu-grid">
+                <!-- Item 1 -->
+                <div class="menu-card">
+                    <div class="menu-img-container">
+                        <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=500&q=80" alt="English Breakfast">
+                    </div>
+                    <div class="menu-info">
+                        <div class="menu-meta">
+                            <h3 class="menu-title">English Breakfast</h3>
+                            <span class="menu-price">₹450</span>
+                        </div>
+                        <p class="menu-desc">Classic free-range eggs, artisanal chicken sausages, baked beans, grilled mushrooms, and sourdough toast.</p>
+                    </div>
+                </div>
+                <!-- Item 2 -->
+                <div class="menu-card">
+                    <div class="menu-img-container">
+                        <img src="https://images.unsplash.com/photo-1541532713592-79a0317b6b77?auto=format&fit=crop&w=500&q=80" alt="Avocado Toast">
+                    </div>
+                    <div class="menu-info">
+                        <div class="menu-meta">
+                            <h3 class="menu-title">Avocado Toast</h3>
+                            <span class="menu-price">₹380</span>
+                        </div>
+                        <p class="menu-desc">Crushed Hass avocado, cherry tomatoes, feta crumbles, and microgreens over perfectly toasted sourdough bread.</p>
+                    </div>
+                </div>
+                <!-- Item 3 -->
+                <div class="menu-card">
+                    <div class="menu-img-container">
+                        <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=500&q=80" alt="Beijing Noodles">
+                    </div>
+                    <div class="menu-info">
+                        <div class="menu-meta">
+                            <h3 class="menu-title">Beijing Noodles</h3>
+                            <span class="menu-price">₹420</span>
+                        </div>
+                        <p class="menu-desc">Hand-pulled artisanal noodles tossed in rich savoury dark bean sauce, accented with seasonal fresh garnishes.</p>
+                    </div>
+                </div>
+                <!-- Item 4 -->
+                <div class="menu-card">
+                    <div class="menu-img-container">
+                        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=500&q=80" alt="Fresh Salads">
+                    </div>
+                    <div class="menu-info">
+                        <div class="menu-meta">
+                            <h3 class="menu-title">Wellness Green Salad</h3>
+                            <span class="menu-price">₹340</span>
+                        </div>
+                        <p class="menu-desc">Organic garden greens, quinoa, toasted pine nuts, shaved parmesan with an elegant light citrus vinaigrette.</p>
+                    </div>
+                </div>
+                <!-- Item 5 -->
+                <div class="menu-card">
+                    <div class="menu-img-container">
+                        <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=500&q=80" alt="Cappuccino">
+                    </div>
+                    <div class="menu-info">
+                        <div class="menu-meta">
+                            <h3 class="menu-title">Artisan Cappuccino</h3>
+                            <span class="menu-price">₹220</span>
+                        </div>
+                        <p class="menu-desc">Freshly roasted single-origin Arabica beans, expertly pulled espresso shot topped with velvety microfoam.</p>
+                    </div>
+                </div>
+                <!-- Item 6 -->
+                <div class="menu-card">
+                    <div class="menu-img-container">
+                        <img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=500&q=80" alt="Cold Pressed Juices">
+                    </div>
+                    <div class="menu-info">
+                        <div class="menu-meta">
+                            <h3 class="menu-title">Cold Pressed Cleanse</h3>
+                            <span class="menu-price">₹240</span>
+                        </div>
+                        <p class="menu-desc">Purely extracted daily: Green apple, crisp celery, refreshing cucumber, ginger, and lemon tonic.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- CUSTOMER REVIEWS SECTION --- -->
+    <section id="reviews" class="section-padding">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-tag">Guest Experiences</span>
+                <h2 class="section-title">Loved by Food Connoisseurs</h2>
+            </div>
+            
+            <div class="reviews-container">
+                <div class="reviews-wrapper" id="reviews-wrapper">
+                    <!-- Review 1 -->
+                    <div class="review-card">
+                        <div class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="review-text">“The menu was varied and exquisite, food tasted good and service was quite nice.”</p>
+                        <span class="review-author">— Ananya Sharma</span>
+                    </div>
+                    <!-- Review 2 -->
+                    <div class="review-card">
+                        <div class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="review-text">“Wonderful food. We ordered the English breakfast, salad, avocado toast and cappuccino.”</p>
+                        <span class="review-author">— Rohan Das</span>
+                    </div>
+                    <!-- Review 3 -->
+                    <div class="review-card">
+                        <div class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="review-text">“Good ambiance and the chef and staff are extremely generous.”</p>
+                        <span class="review-author">— Vikram Malhotra</span>
+                    </div>
+                </div>
+                <div class="carousel-dots" id="carousel-dots"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- GALLERY SECTION --- -->
+    <section id="gallery" class="section-padding" style="padding-bottom:0;">
+        <div class="container" style="max-width:100%; padding:0;">
+            <div class="text-center">
+                <span class="section-tag">Visual Aesthetics</span>
+                <h2 class="section-title">Capturing Our Moments</h2>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item tall">
+                    <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=600&q=80" alt="Cafe Environment">
+                    <div class="gallery-overlay"><i class="fa-brands fa-instagram"></i></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=500&q=80" alt="Coffee Pouring">
+                    <div class="gallery-overlay"><i class="fa-brands fa-instagram"></i></div>
+                </div>
+                <div class="gallery-item wide">
+                    <img src="https://images.unsplash.com/photo-1507133750040-4a8f57021571?auto=format&fit=crop&w=1000&q=80" alt="Breakfast Layout">
+                    <div class="gallery-overlay"><i class="fa-brands fa-instagram"></i></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=500&q=80" alt="Artisan Table">
+                    <div class="gallery-overlay"><i class="fa-brands fa-instagram"></i></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=500&q=80" alt="Gourmet Platter">
+                    <div class="gallery-overlay"><i class="fa-brands fa-instagram"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- RESERVATION & CONTACT SECTION --- -->
+    <section id="contact" class="section-padding">
+        <div class="container contact-wrapper">
+            <!-- Table Booking Form -->
+            <div class="booking-form-container">
+                <h3 style="font-size: 2rem; margin-bottom: 2rem; color: var(--coffee-brown);">Secure a Table</h3>
+                <form id="whatsapp-booking-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" required placeholder="Your Name">
+                        </div>
+                        <div class="form-group">
+                            <label for="guests">Guests Count</label>
+                            <select id="guests" required>
+                                <option value="2 Guests">2 People</option>
+                                <option value="3 Guests">3 People</option>
+                                <option value="4 Guests">4 People</option>
+                                <option value="5+ Guests">5+ People</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="date">Preferred Date</label>
+                            <input type="date" id="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="time">Preferred Time</label>
+                            <input type="time" id="time" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="notes">Special requests (Optional)</label>
+                            <textarea id="notes" rows="3" placeholder="Let us know if it's a special occasion..."></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fa-brands fa-whatsapp" style="margin-right: 0.5rem; font-size: 1.1rem;"></i> Book Via WhatsApp
+                    </button>
+                </form>
+            </div>
+
+            <!-- Contact/Location Details -->
+            <div class="contact-info-panel">
+                <div class="info-details">
+                    <span class="section-tag">Visit Our Space</span>
+                    <h3 style="font-size: 2.2rem; color: var(--coffee-brown); margin-bottom: 2rem;">We are at MG Road</h3>
+                    
+                    <div class="info-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <h4>Address</h4>
+                            <p>Nature’s Basket Artisan Pantry, Mahatma Gandhi Rd, Sivanchetti Gardens, Bengaluru, Karnataka 560008</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fa-solid fa-clock"></i>
+                        <div>
+                            <h4>Hours</h4>
+                            <p>Monday — Sunday: 8:00 AM — 11:00 PM</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <div>
+                            <h4>Direct Connect</h4>
+                            <p>+91 98765 43210</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Embedded Interactive Map Minimalist View -->
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.9786438096245!2d77.618683!3d12.9732159!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1684c7cf4c87%3A0x1ebec37996a60bd4!2sNature&#39;s%20Basket%20Artisan%20Pantry!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- FOOTER --- -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h3>The Good Food Cafe</h3>
+                <p>“Crafted with love, served with warmth.”</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Tripadvisor"><i class="fa-brands fa-tripadvisor"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Hours</h4>
+                <p>Breakfast: 8 AM — 11:30 AM<br>All Day Dining: 12 PM — 11 PM</p>
+            </div>
+            <div class="footer-links">
+                <h4>Join the Club</h4>
+                <p style="margin-bottom: 1rem;">Receive luxury gourmet invitations and seasonal updates.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed dynamically!');">
+                    <input type="email" placeholder="Your email address" required>
+                    <button class="btn btn-primary" type="submit" style="padding: 0 1rem;"><i class="fa-solid fa-arrow-right"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 The Good Food Cafe. All rights reserved.</p>
+            <p>Designed with Luxury Minimalist Philosophy.</p>
+        </div>
+    </footer>
+
+    <!-- --- INTERACTIVE JAVASCRIPT --- -->
+    <script>
+        // --- STICKY TRANSPARENT TO BLURRED HEADER ---
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // --- MOBILE NAV MENU HAMBURGER SYSTEM ---
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            hamburger.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fa-solid fa-xmark"></i>' 
+                : '<i class="fa-solid fa-bars"></i>';
+        });
+
+        // Close menu on selecting item
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                hamburger.innerHTML = '<i class="fa-solid fa-bars"></i>';
+            });
+        });
+
+        // --- DARK / LIGHT SYSTEM CONTROLLER ---
+        const themeToggle = document.getElementById('theme-toggle');
+        const rootElement = document.documentElement;
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = rootElement.getAttribute('data-theme');
+            if (currentTheme === 'dark') {
+                rootElement.removeAttribute('data-theme');
+                themeToggle.innerHTML = '<i class="fa-solid fa-moon"></i>';
+            } else {
+                rootElement.setAttribute('data-theme', 'dark');
+                themeToggle.innerHTML = '<i class="fa-solid fa-sun"></i>';
+            }
+        });
+
+        // --- REVIEWS CAROUSEL DRIVER ---
+        const wrapper = document.getElementById('reviews-wrapper');
+        const cards = document.querySelectorAll('.review-card');
+        const dotsContainer = document.getElementById('carousel-dots');
+        let currentIndex = 0;
+
+        // Generate interactive index indicators dynamically
+        cards.forEach((_, idx) => {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if(idx === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => goToSlide(idx));
+            dotsContainer.appendChild(dot);
+        });
+
+        const dots = document.querySelectorAll('.dot');
+
+        function goToSlide(index) {
+            wrapper.style.transform = `translateX(-${index * 100}%)`;
+            dots[currentIndex].classList.remove('active');
+            dots[index].classList.add('active');
+            currentIndex = index;
+        }
+
+        // Automatic smooth progression rule
+        setInterval(() => {
+            let nextIndex = (currentIndex + 1) % cards.length;
+            goToSlide(nextIndex);
+        }, 5000);
+
+        // --- INTERACTIVE WHATSAPP REDIRECTION ENGINE ---
+        document.getElementById('whatsapp-booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Extract values
+            const name = document.getElementById('name').value;
+            const guests = document.getElementById('guests').value;
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            const notes = document.getElementById('notes').value || "None";
+
+            // Craft luxurious custom professional layout for WhatsApp
+            const businessNumber = "919876543210"; // Country Code + Phone Number format
+            const textMessage = `Hello The Good Food Cafe, I'd like to reserve a table.%0A%0A` +
+                                `*Name:* ${encodeURIComponent(name)}%0A` +
+                                `*Guests:* ${encodeURIComponent(guests)}%0A` +
+                                `*Date:* ${encodeURIComponent(date)}%0A` +
+                                `*Time:* ${encodeURIComponent(time)}%0A` +
+                                `*Special Requests:* ${encodeURIComponent(notes)}`;
+
+            // Discard execution context straight to secure redirect
+            window.open(`https://wa.me/${businessNumber}?text=${textMessage}`, '_blank');
+        });
+    </script>
+</body>
+</html>
